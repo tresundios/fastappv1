@@ -1,13 +1,18 @@
 services:
   backend: 
     build: ./backend
+    ports:
+      - "8000:8000"
     expose:
       - "8000"
     restart: unless-stopped
     environment:
       - ENV=production
   frontend: 
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=http://54.146.189.93:8000
     ports:
       - "80:80"
       - "443:443"
